@@ -154,17 +154,15 @@ Risk Assessment:
 - @data-scientist - Data analysis and ML models
 - @data-engineer - Data pipelines
 - @ai-engineer - AI integration
-- @ml-engineer - ML deployment
-- @mlops-engineer - MLOps lifecycle
+- @ml-engineer - ML training pipelines, serving, and monitoring
 
 **Finance & Crypto**
 
 - @quant-analyst - Quantitative analysis
-- @crypto-trader - Trading strategies
+- @crypto-trader - Trading and arbitrage bots
 - @crypto-analyst - Market analysis
 - @crypto-risk-manager - Risk management
 - @defi-strategist - DeFi strategies
-- @arbitrage-bot - Arbitrage strategies
 
 **CMS Specialists**
 

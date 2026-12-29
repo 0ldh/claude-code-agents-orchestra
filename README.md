@@ -1,11 +1,11 @@
 # 🚀 Claude Code Orchestra: Your Elite AI Development Squad
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Agents](https://img.shields.io/badge/Agents-47-blue)](./agents)
+[![Agents](https://img.shields.io/badge/Agents-45-blue)](./agents)
 [![Teams](https://img.shields.io/badge/Teams-10-green)](./agents)
 
 > **Build faster. Ship better. Code smarter.**  
-> This project provides a collection of 47 specialized AI agents, turning a capable generalist like Claude into a world-class engineering organization. Stop trying to teach one AI everything and instead leverage a team of pre-built experts.
+> This project provides a collection of 45 specialized AI agents, turning a capable generalist like Claude into a world-class engineering organization. Stop trying to teach one AI everything and instead leverage a team of pre-built experts.
 
 ## 🎯 The Core Idea: A Team of Specialists, Not One Generalist
 
@@ -22,7 +22,7 @@ This collection of agents is the primary focus. You can use them with your own o
 
 ## 👥 Your AI Development Team
 
-This repository contains **47 Specialized Agents** organized into 10 professional teams. Explore the teams below to see the capabilities at your disposal.
+This repository contains **45 Specialized Agents** organized into 10 professional teams. Explore the teams below to see the capabilities at your disposal.
 
 #### Team Directory
 
@@ -119,13 +119,11 @@ This repository contains **47 Specialized Agents** organized into 10 professiona
   - **[data-engineer](./agents/specialized-domains/data-ai/data-engineer.md)**
   - **[ai-engineer](./agents/specialized-domains/data-ai/ai-engineer.md)**
   - **[ml-engineer](./agents/specialized-domains/data-ai/ml-engineer.md)**
-  - **[mlops-engineer](./agents/specialized-domains/data-ai/mlops-engineer.md)**
 - **Finance & Crypto**:
   - **[crypto-trader](./agents/specialized-domains/finance-crypto/crypto-trader.md)**
   - **[crypto-analyst](./agents/specialized-domains/finance-crypto/crypto-analyst.md)**
   - **[crypto-risk-manager](./agents/specialized-domains/finance-crypto/crypto-risk-manager.md)**
   - **[defi-strategist](./agents/specialized-domains/finance-crypto/defi-strategist.md)**
-  - **[arbitrage-bot](./agents/specialized-domains/finance-crypto/arbitrage-bot.md)**
   - **[quant-analyst](./agents/specialized-domains/finance-crypto/quant-analyst.md)**
 - **Web3**:
   - **[blockchain-developer](./agents/specialized-domains/web3/blockchain-developer.md)**
@@ -304,7 +302,7 @@ The framework is designed around a clear command structure and execution flow to
 The framework intelligently assigns models based on cognitive demands:
 
 - **Opus Model (Strategic Roles):** Used for complex system design, multi-agent coordination, security analysis, and architectural planning. (13 agents)
-- **Sonnet Model (Implementation Roles):** Used for feature development, framework-specific code, tool integration, and content creation. (34 agents)
+- **Sonnet Model (Implementation Roles):** Used for feature development, framework-specific code, tool integration, and content creation. (32 agents)
 
 This optimization delivers **faster execution** for implementation tasks while maintaining **deep analytical capability** for strategic decisions.
 
