@@ -1,0 +1,12 @@
+{
+  "name": "orchestra-routing-eval",
+  "private": true,
+  "type": "module",
+  "description": "Checks whether Claude plans with the right specialists.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
