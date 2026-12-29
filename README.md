@@ -92,7 +92,7 @@ The command covers one conversation. To use the workflow in every session of a p
 curl -fsSL https://raw.githubusercontent.com/0ldh/claude-code-agents-orchestra/main/CLAUDE.md.example >> CLAUDE.md
 ```
 
-Claude then plans and asks before every change in that project, even a small one, and the text takes up context in every session. Try the command first. To turn the workflow off, delete the text you added.
+Claude then plans and asks before every change in that project, even a small one, and the text takes up context in every session. Try the command first. If you commit the file, your teammates need the plugin too. To turn the workflow off, delete the text you added.
 
 [`CLAUDE.md.example`](CLAUDE.md.example) also holds the Agent Orchestra Index, a compact map from keywords to agents. The idea comes from [Vercel's agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals). Edit any of it to suit how you work.
 

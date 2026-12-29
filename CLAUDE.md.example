@@ -6,6 +6,8 @@
 >
 > - Classify requests → Get plans from specialists → Secure user approval → Monitor execution
 
+> **If the agents are installed as subagents, skip any step below that reads their files.** Each subagent already has its full prompt, and your list of available agents says what each one does. The `./agents` paths exist only in the claude-code-agents-orchestra repository.
+
 ---
 
 ## AGENT ORCHESTRA INDEX
