@@ -80,6 +80,8 @@ Agent List:
 Reply "approved" or "proceed" to continue
 ```
 
+In a [test with 84 requests](evals/routing/README.md), every plan had the right specialists.
+
 To change how one request is handled, start your message with `direct:` to skip the workflow, `force plan:` to plan a simple task as if it were complex, or `skip approval:` to run without waiting.
 
 Waiting for approval is an instruction Claude follows, not a lock. If nothing may change before you agree, also turn on [plan mode](https://code.claude.com/docs/en/permission-modes).
@@ -93,8 +95,6 @@ curl -fsSL https://raw.githubusercontent.com/0ldh/claude-code-agents-orchestra/m
 ```
 
 Claude then plans and asks before every change in that project, even a small one, and the text takes up context in every session. Try the command first. If you commit the file, your teammates need the plugin too. To turn the workflow off, delete the text you added.
-
-[`CLAUDE.md.example`](CLAUDE.md.example) also holds the Agent Orchestra Index, a compact map from keywords to agents. The idea comes from [Vercel's agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals). Edit any of it to suit how you work.
 
 ## The agents
 
@@ -278,7 +278,7 @@ Issues and pull requests are welcome. To add or change an agent:
 
 1. Edit a file in `agents/<team>/`, or add one. The file name must match the `name` in its frontmatter. Keep the `description` short, because it loads in every session.
 2. Run `python3 scripts/sync_catalog.py`. It updates the plugin manifest and the tables in this README.
-3. If the agent is new, renamed or gone, update the index in `CLAUDE.md.example`.
+3. If you changed a `description`, [check that Claude still picks the right agent](evals/routing/README.md#run-it).
 4. Try your version with `claude --plugin-dir .`
 
 ## License
