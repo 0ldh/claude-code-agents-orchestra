@@ -1,0 +1,14 @@
+{
+  "name": "agents-orchestra",
+  "description": "Specialist subagents and an orchestration workflow for Claude Code",
+  "owner": {
+    "name": "0ldh",
+    "url": "https://github.com/0ldh"
+  },
+  "plugins": [
+    {
+      "name": "orchestra",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Manifest and README match agents/
+        run: python3 scripts/sync_catalog.py --check
+      - name: Plugin is valid
+        run: npx --yes @anthropic-ai/claude-code plugin validate .
