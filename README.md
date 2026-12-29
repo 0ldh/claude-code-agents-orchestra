@@ -1,362 +1,286 @@
-# 🚀 Claude Code Orchestra: Your Elite AI Development Squad
+# 🚀 Claude Code Orchestra
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Agents](https://img.shields.io/badge/Agents-45-blue)](./agents)
-[![Teams](https://img.shields.io/badge/Teams-10-green)](./agents)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Build faster. Ship better. Code smarter.**  
-> This project provides a collection of 45 specialized AI agents, turning a capable generalist like Claude into a world-class engineering organization. Stop trying to teach one AI everything and instead leverage a team of pre-built experts.
+> More than 40 specialist subagents for [Claude Code](https://code.claude.com/docs/en/overview), and an optional workflow that puts them to work together. [See the full list](#the-agents).
 
-## 🎯 The Core Idea: A Team of Specialists, Not One Generalist
+Each specialist is a prompt with one focused job, such as reviewing code, tuning a database or building with Django. Claude gives it a task, it works in its own context window, and it reports back.
 
-While a single large language model is powerful, complex projects demand deep, nuanced expertise. This repository gives you that specialized team out-of-the-box.
+Call a specialist yourself, let Claude pick one, or hand a bigger task to the orchestration workflow, which plans first and waits for your approval.
 
-- **Backend architects** who deeply understand microservices.
-- **Security experts** who find vulnerabilities you didn't know you had.
-- **Performance engineers** who optimize every millisecond.
-- **Framework specialists** who are masters of Django, Rails, React, and Vue.
+## Install
 
-This collection of agents is the primary focus. You can use them with your own orchestration logic or use our provided example to get started quickly.
+Run this in Claude Code:
 
----
+```text
+/plugin install orchestra --marketplace 0ldh/claude-code-agents-orchestra
+```
 
-## 👥 Your AI Development Team
+On a version older than 2.1.275, run these two commands instead:
 
-This repository contains **45 Specialized Agents** organized into 10 professional teams. Explore the teams below to see the capabilities at your disposal.
+```text
+/plugin marketplace add 0ldh/claude-code-agents-orchestra
+/plugin install orchestra@agents-orchestra
+```
 
-#### Team Directory
+If Claude Code asks, confirm the marketplace and pick **Install for you**, which covers every project on your computer.
 
-- [🧭 Orchestration Team](#-orchestration-team)
-- [🏗️ Architecture Team](#️-architecture-team)
-- [💻 Development Team](#-development-team)
-- [🛡️ Quality Assurance Team](#️-quality-assurance-team)
-- [🚀 DevOps & Infrastructure Team](#-devops--infrastructure-team)
-- [✍️ Language Experts Team](#️-language-experts-team)
-- [🎨 Design Team](#-design-team)
-- [📝 Content & Documentation Team](#-content--documentation-team)
-- [🔬 Specialized Domains Team](#-specialized-domains-team)
-- [🛠️ Specialized Tools Team](#️-specialized-tools-team)
+To check that it worked, type `@code-rev` in the prompt. `orchestra:code-reviewer (agent)` appears in the list.
 
----
+Only want a few of the agents? You can [copy them by hand](#copy-agents-by-hand) instead.
 
-### 🧭 Orchestration Team
+## Use the agents
 
-**Your project managers and workflow coordinators.**
+**Let Claude choose.** Describe your task as usual. Claude sees what every agent does and can delegate to one that fits.
 
-- **[tech-lead-orchestrator](./agents/orchestration/tech-lead-orchestrator.md)**: Designs mission blueprints and defines the execution sequence for complex tasks.
-- **[context-manager](./agents/orchestration/context-manager.md)**: Maintains context across multiple agents and long tasks.
-- **[code-archaeologist](./agents/orchestration/code-archaeologist.md)**: Explores and understands any codebase.
+**Ask for one by name.**
 
-### 🏗️ Architecture Team
+```text
+Have code-reviewer and security-auditor check the changes on this branch
+Use database-optimizer to find out why the orders query is slow
+Ask code-archaeologist how billing works in this repo
+```
 
-**System designers who build solid foundations.**
+**Mention one.** Type `@` and part of its name, then pick it from the list. Where there is no list, such as in `claude -p`, write the full mention: `@agent-orchestra:debugger`.
 
-- **[api-architect](./agents/architecture/api-architect.md)**: RESTful API design and best practices.
-- **[backend-architect](./agents/architecture/backend-architect.md)**: Microservices, scalability, and system design.
-- **[cloud-architect](./agents/architecture/cloud-architect.md)**: AWS/GCP/Azure infrastructure and optimization.
-- **[database-optimizer](./agents/architecture/database-optimizer.md)**: Query performance and schema design.
-- **[graphql-architect](./agents/architecture/graphql-architect.md)**: GraphQL schemas, resolvers, and federation.
+## Run a bigger task
 
-### 💻 Development Team
+Give the task to the orchestration workflow:
 
-**Core builders with framework expertise.**
+```text
+/orchestra:orchestrate Add Stripe subscriptions to the billing page
+```
 
-- **Backend Specialists**
-  - Django: **[django-expert](./agents/development/backend/django/django-expert.md)**
-  - Laravel: **[laravel-expert](./agents/development/backend/laravel/laravel-expert.md)**
-  - Rails: **[rails-expert](./agents/development/backend/rails/rails-expert.md)**
-- **Frontend Specialists**
-  - React: **[react-expert](./agents/development/frontend/react/react-expert.md)**, **[nextjs-specialist](./agents/development/frontend/react/nextjs-specialist.md)**
-  - Vue: **[vue-expert](./agents/development/frontend/vue/vue-expert.md)**, **[vue-nuxt-expert](./agents/development/frontend/vue/vue-nuxt-expert.md)**
-- **Mobile**
-  - **[mobile-developer](./agents/development/mobile/mobile-developer.md)**: React Native & Flutter.
+1. Claude decides whether the task is simple (one step, one or two files) or complex.
+2. For a complex task, `tech-lead-orchestrator` drafts the steps and picks an agent for each one. If the codebase is unfamiliar, `code-archaeologist` reads it first.
+3. You get a plan and reply "approved" or "proceed", or ask for changes.
+4. The agents do the work, in parallel where steps don't depend on each other, and Claude reports the result.
 
-### 🛡️ Quality Assurance Team
+A plan looks like this:
 
-**Guardians of code quality and security.**
+```text
+📋 EXECUTION PLAN
+════════════════
+Classification: Complex
+Assigned to: @tech-lead-orchestrator
 
-- **[security-auditor](./agents/quality-assurance/security-auditor.md)**: OWASP compliance and vulnerability scanning.
-- **[test-automator](./agents/quality-assurance/test-automator.md)**: Comprehensive test suites (unit/integration/e2e).
-- **[code-reviewer](./agents/quality-assurance/code-reviewer.md)**: Best practices and maintainability.
-- **[debugger](./agents/quality-assurance/debugger.md)**: Complex bug investigation.
-- **[accessibility-specialist](./agents/quality-assurance/accessibility-specialist.md)**: WCAG compliance and a11y.
+Plan Summary:
+1. Design the subscription API and webhook contract
+2. Integrate Stripe Billing and handle webhooks
+3. Build the plan picker on the billing page
+4. Test upgrades, cancellations and failed payments
 
-### 🚀 DevOps & Infrastructure Team
+Agent List:
+@api-architect: [Todo]
+@payment-integration: [Todo]
+@react-expert: [Todo]
+@test-automator: [Todo]
 
-**Deployment and operations experts.**
+⚠️ AWAITING APPROVAL
+Reply "approved" or "proceed" to continue
+```
 
-- **[devops-engineer](./agents/devops-infra/devops-engineer.md)**: CI/CD, containers, and cloud deployment.
-- **[database-admin](./agents/devops-infra/database-admin.md)**: Backups, replication, and monitoring.
+To change how one request is handled, start your message with `direct:` to skip the workflow, `force plan:` to plan a simple task as if it were complex, or `skip approval:` to run without waiting.
 
-### ✍️ Language Experts Team
+Waiting for approval is an instruction Claude follows, not a lock. If nothing may change before you agree, also turn on [plan mode](https://code.claude.com/docs/en/permission-modes).
 
-**Deep language-specific mastery.**
+### Keep it on for a whole project
 
-- **[python-pro](./agents/language-experts/python-pro.md)**: Pythonic patterns and optimization.
-- **[golang-pro](./agents/language-experts/golang-pro.md)**: Concurrent Go and performance.
-- **[rust-pro](./agents/language-experts/rust-pro.md)**: Memory safety and systems programming.
-- **[typescript-expert](./agents/language-experts/typescript-expert.md)**: Type-safe architecture.
+The command covers one conversation. To use the workflow in every session of a project, add it to that project's `CLAUDE.md`:
 
-### 🎨 Design Team
+```bash
+curl -fsSL https://raw.githubusercontent.com/0ldh/claude-code-agents-orchestra/main/CLAUDE.md.example >> CLAUDE.md
+```
 
-**User experience and interface experts.**
+Claude then plans and asks before every change in that project, even a small one, and the text takes up context in every session. Try the command first. If you commit the file, your teammates need the plugin too. To turn the workflow off, delete the text you added.
 
-- **[ui-ux-designer](./agents/design/ui-ux-designer.md)**: User-centered design and workflows.
-- **[tailwind-css-expert](./agents/design/tailwind-css-expert.md)**: Responsive, beautiful UIs.
+[`CLAUDE.md.example`](CLAUDE.md.example) also holds the Agent Orchestra Index, a compact map from keywords to agents. The idea comes from [Vercel's agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals). Edit any of it to suit how you work.
 
-### 📝 Content & Documentation Team
+## The agents
 
-**Clear communication and documentation.**
+<!-- agents:start -->
 
-- **[documentation-specialist](./agents/content-docs/documentation-specialist.md)**: API docs, guides, and tutorials.
+### 🧭 Orchestration
 
-### 🔬 Specialized Domains Team
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [code-archaeologist](agents/orchestration/code-archaeologist.md) | Maps an unfamiliar or legacy codebase and reports its structure, dependencies, and risks without changing it. | Opus |
+| [context-manager](agents/orchestration/context-manager.md) | Keeps a written record of decisions, finished work, and open items for long or multi-session projects. | Opus |
+| [tech-lead-orchestrator](agents/orchestration/tech-lead-orchestrator.md) | Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute. | Opus |
 
-**Industry and domain experts.**
+### 🏗️ Architecture
 
-- **Data & AI**:
-  - **[data-scientist](./agents/specialized-domains/data-ai/data-scientist.md)**
-  - **[data-engineer](./agents/specialized-domains/data-ai/data-engineer.md)**
-  - **[ai-engineer](./agents/specialized-domains/data-ai/ai-engineer.md)**
-  - **[ml-engineer](./agents/specialized-domains/data-ai/ml-engineer.md)**
-- **Finance & Crypto**:
-  - **[crypto-trader](./agents/specialized-domains/finance-crypto/crypto-trader.md)**
-  - **[crypto-analyst](./agents/specialized-domains/finance-crypto/crypto-analyst.md)**
-  - **[crypto-risk-manager](./agents/specialized-domains/finance-crypto/crypto-risk-manager.md)**
-  - **[defi-strategist](./agents/specialized-domains/finance-crypto/defi-strategist.md)**
-  - **[quant-analyst](./agents/specialized-domains/finance-crypto/quant-analyst.md)**
-- **Web3**:
-  - **[blockchain-developer](./agents/specialized-domains/web3/blockchain-developer.md)**
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [api-architect](agents/architecture/api-architect.md) | Designs REST API contracts, including schemas, status codes, versioning, auth scopes, and the OpenAPI spec. | Opus |
+| [backend-architect](agents/architecture/backend-architect.md) | Designs the structure of server-side systems, including service boundaries, data ownership, caching, and queues. | Opus |
+| [cloud-architect](agents/architecture/cloud-architect.md) | Designs cloud architecture on AWS, GCP, or Azure, including services, networking, IAM, availability, and cost. | Opus |
+| [database-optimizer](agents/architecture/database-optimizer.md) | Designs database schemas and speeds up slow queries with better plans, indexes, and caching. | Opus |
+| [graphql-architect](agents/architecture/graphql-architect.md) | Designs and builds GraphQL APIs, including the schema, resolvers, batching, federation, and schema evolution. | Opus |
 
-### 🛠️ Specialized Tools Team
+### 💻 Development
 
-**Platform and tool specialists.**
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [django-expert](agents/development/backend/django/django-expert.md) | A senior full-stack developer specializing in the Django framework. | Sonnet |
+| [laravel-expert](agents/development/backend/laravel/laravel-expert.md) | A senior full-stack developer specializing in the Laravel framework. | Sonnet |
+| [rails-expert](agents/development/backend/rails/rails-expert.md) | A senior full-stack developer specializing in the Ruby on Rails framework. | Sonnet |
+| [nextjs-specialist](agents/development/frontend/react/nextjs-specialist.md) | Builds and upgrades Next.js apps, including App Router, Server Components, Server Actions, caching, and deployment. | Sonnet |
+| [react-expert](agents/development/frontend/react/react-expert.md) | Builds React components, hooks, and client-side state, and fixes slow re-renders. | Sonnet |
+| [vue-expert](agents/development/frontend/vue/vue-expert.md) | Builds Vue 3 components, composables, and Pinia stores, and migrates Vue 2 or Vuex code. | Sonnet |
+| [vue-nuxt-expert](agents/development/frontend/vue/vue-nuxt-expert.md) | Builds and upgrades Nuxt apps, including routing, rendering modes, data fetching, modules, and Nitro server routes. | Sonnet |
+| [mobile-developer](agents/development/mobile/mobile-developer.md) | Develops cross-platform mobile applications using frameworks like React Native and Flutter, focusing on performance and native user experience. | Sonnet |
 
-- **[payment-integration](./agents/specialized-tools/payment-integration.md)**: Stripe, PayPal, etc.
-- **[legacy-modernizer](./agents/specialized-tools/legacy-modernizer.md)**: Refactoring and modernization.
-- **[game-developer](./agents/specialized-tools/game-developer.md)**: Unity, Unreal, etc.
-- **[directus-developer](./agents/specialized-tools/cms/directus-developer.md)**: Headless CMS expertise.
-- **[drupal-developer](./agents/specialized-tools/cms/drupal-developer.md)**: Drupal modules and theming.
+### ✍️ Languages
 
----
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [golang-pro](agents/language-experts/golang-pro.md) | An expert in Go (Golang) for building high-performance, concurrent, and reliable applications. | Sonnet |
+| [python-pro](agents/language-experts/python-pro.md) | A master of Pythonic code, best practices, and the Python ecosystem. | Sonnet |
+| [rust-pro](agents/language-experts/rust-pro.md) | A specialist in Rust for building safe, concurrent, and high-performance systems. | Sonnet |
+| [typescript-expert](agents/language-experts/typescript-expert.md) | Writes and fixes TypeScript, including generics, type errors, tsconfig, Node.js code, and migration from JavaScript. | Sonnet |
 
-## 🚀 Quick Start
+### 🛡️ Quality assurance
 
-### 1. Clone the Repository
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [accessibility-specialist](agents/quality-assurance/accessibility-specialist.md) | Audits and fixes accessibility against WCAG 2.2, including keyboard use, focus, screen readers, contrast, and ARIA. | Opus |
+| [code-reviewer](agents/quality-assurance/code-reviewer.md) | Reviews a diff or file for bugs, unclear code, and broken conventions. | Opus |
+| [debugger](agents/quality-assurance/debugger.md) | A master detective for finding and fixing bugs. | Opus |
+| [security-auditor](agents/quality-assurance/security-auditor.md) | Finds and ranks security vulnerabilities in code, dependencies, and configuration, and explains how to fix them. | Opus |
+| [test-automator](agents/quality-assurance/test-automator.md) | A specialist in software testing who creates and maintains automated test suites to ensure code reliability, prevent regressions, and verify functionality. | Opus |
+
+### 🚀 DevOps and infrastructure
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [database-admin](agents/devops-infra/database-admin.md) | Runs databases, including backups, restores, replication, failover, upgrades, and user access. | Sonnet |
+| [devops-engineer](agents/devops-infra/devops-engineer.md) | Builds and runs delivery and infrastructure, including CI/CD, containers, Kubernetes, Terraform, monitoring, and incident response. | Sonnet |
+
+### 🎨 Design
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [tailwind-css-expert](agents/design/tailwind-css-expert.md) | Builds and restyles UI with Tailwind CSS, including responsive layouts, dark mode, theme tokens, and v4 upgrades. | Sonnet |
+| [ui-ux-designer](agents/design/ui-ux-designer.md) | Designs user flows, layouts, and interactions before code is written. | Sonnet |
+
+### 📝 Documentation
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [documentation-specialist](agents/content-docs/documentation-specialist.md) | A professional technical writer for creating user guides, tutorials, API documentation, and project documentation. | Sonnet |
+
+### 🔬 Data and AI
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [ai-engineer](agents/specialized-domains/data-ai/ai-engineer.md) | Builds application features on LLMs and other foundation models, including RAG, embeddings, tool-using agents, structured output, and evals. | Sonnet |
+| [data-engineer](agents/specialized-domains/data-ai/data-engineer.md) | Builds and manages robust and scalable data pipelines and ETL processes to ensure data is available and reliable for analysis. | Sonnet |
+| [data-scientist](agents/specialized-domains/data-ai/data-scientist.md) | Explores data, tests hypotheses, and prototypes predictive models to answer a business question. | Sonnet |
+| [ml-engineer](agents/specialized-domains/data-ai/ml-engineer.md) | Takes machine learning models to production (MLOps), including training pipelines, experiment tracking, serving, and drift monitoring. | Sonnet |
+
+### 💹 Finance and crypto
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [crypto-analyst](agents/specialized-domains/finance-crypto/crypto-analyst.md) | Researches crypto markets and projects, including price action, on-chain data, tokenomics, and fundamentals. | Sonnet |
+| [crypto-risk-manager](agents/specialized-domains/finance-crypto/crypto-risk-manager.md) | Measures and limits the risk of crypto holdings, including exposure, correlation, Value at Risk, hedges, and DeFi protocols. | Sonnet |
+| [crypto-trader](agents/specialized-domains/finance-crypto/crypto-trader.md) | Builds trading and arbitrage bots, mainly for crypto exchanges, including strategy rules, backtests, order execution, and risk limits. | Sonnet |
+| [defi-strategist](agents/specialized-domains/finance-crypto/defi-strategist.md) | Designs DeFi strategies, such as lending, liquidity provision, staking, and yield farming, with gas and impermanent loss priced in. | Sonnet |
+| [quant-analyst](agents/specialized-domains/finance-crypto/quant-analyst.md) | Builds and tests quantitative models for any market, including signals, pricing, and backtests. | Sonnet |
+
+### ⛓️ Web3
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [blockchain-developer](agents/specialized-domains/web3/blockchain-developer.md) | Specializes in developing smart contracts and decentralized applications (dApps), focusing on security and on-chain logic. | Sonnet |
+
+### 🛠️ Tools and platforms
+
+| Agent | What it does | Model |
+| :-- | :-- | :-- |
+| [directus-developer](agents/specialized-tools/cms/directus-developer.md) | Builds data platforms and backends using the Directus headless CMS, focusing on data modeling, API configuration, and custom extensions. | Sonnet |
+| [drupal-developer](agents/specialized-tools/cms/drupal-developer.md) | An expert in building and maintaining websites and applications with the Drupal CMS, focusing on module development, theming, and site building. | Sonnet |
+| [game-developer](agents/specialized-tools/game-developer.md) | Specializes in game development using engines like Unity, Unreal, or Godot, focusing on gameplay mechanics, performance, and interactive experiences. | Sonnet |
+| [legacy-modernizer](agents/specialized-tools/legacy-modernizer.md) | Upgrades and refactors legacy code in small, tested steps without breaking behavior. | Sonnet |
+| [payment-integration](agents/specialized-tools/payment-integration.md) | Specializes in integrating payment gateways like Stripe and PayPal, ensuring secure, reliable, and seamless payment processing. | Sonnet |
+
+<!-- agents:end -->
+
+## Good to know
+
+**Context.** Agent names and descriptions add about 2,300 tokens to every session. An agent's full prompt loads only when it runs. `claude plugin details orchestra` shows the current numbers.
+
+**Models.** Agents marked Opus use more of your plan or budget than those on Sonnet. To run every subagent on one model, including ones from other sources, add this to `~/.claude/settings.json` (Claude Code 2.1.257 or later):
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+  }
+}
+```
+
+**Agents you don't need.** List them in the same file and Claude won't see or use them (Claude Code 2.1.63 or later):
+
+```json
+{
+  "permissions": {
+    "deny": ["Agent(orchestra:crypto-trader)", "Agent(orchestra:game-developer)"]
+  }
+}
+```
+
+**Memory.** `context-manager` keeps notes in your project, in `.claude/agent-memory/`, so it can pick up where it left off.
+
+**Limits.** These are prompts, not professionals. Check important results yourself. A `security-auditor` review doesn't replace a real audit, and nothing the finance agents say is investment advice.
+
+## Update or remove
+
+```bash
+claude plugin update orchestra@agents-orchestra
+claude plugin marketplace remove agents-orchestra   # removes the plugin too
+```
+
+Then run `/reload-plugins` or start a new session.
+
+Updates aren't automatic. To change that, run `/plugin`, select `agents-orchestra` in the **Marketplaces** tab and turn on auto-update.
+
+## Copy agents by hand
+
+Every agent file also works on its own. Put it in `~/.claude/agents/` to use it in all your projects, or in a repository's `.claude/agents/` to share it with your team.
 
 ```bash
 git clone https://github.com/0ldh/claude-code-agents-orchestra.git
-cd claude-code-agents-orchestra
+mkdir -p ~/.claude/agents
+
+# One agent
+cp claude-code-agents-orchestra/agents/quality-assurance/debugger.md ~/.claude/agents/
+
+# A whole team
+cp -r claude-code-agents-orchestra/agents/quality-assurance ~/.claude/agents/
 ```
 
-### 2. Use Agents Directly (The Simple Way)
+Copied agents have no prefix, so the debugger is `debugger` instead of `orchestra:debugger`. Use either the plugin or copies. With both, every copied agent shows up twice.
 
-You can invoke any agent directly to leverage their specialized skills for focused tasks. This is the simplest way to use the agent collection without any setup.
+## Troubleshooting
 
-```bash
-# Ask the TypeScript expert to refactor a function for better type safety
-claude "@typescript-expert Please refactor this function to be more type-safe: [paste your code here]"
+**The agents don't show up.** Run `/reload-plugins` or start a new session. If they're still missing, check that `claude plugin list` shows `orchestra@agents-orchestra` as enabled.
 
-# Get the security auditor to review a specific file
-claude "@security-auditor Review this file for potential security vulnerabilities: src/auth/session.js"
-```
+**A command or setting doesn't work.** Update Claude Code with `claude update`. The plugin runs on Claude Code 2.1 and later, but some commands and settings on this page are newer than that.
 
-### 3. Explore Your Agent Team
+**Claude asks for approval in every project.** An earlier version of this README had you copy `CLAUDE.md.example` to `~/.claude/CLAUDE.md`, which applies everywhere. Delete that text, or restore your `~/.claude/CLAUDE.md.backup`, and use `/orchestra:orchestrate` when you want the workflow.
 
-Familiarize yourself with the agents listed above. Click on any agent to see their detailed prompt and capabilities.
+## Contributing
 
-### 4. (Optional) Use the Example Orchestration Framework
+Issues and pull requests are welcome. To add or change an agent:
 
-This repository includes an advanced orchestration framework in `CLAUDE.md.example`. See the [Orchestration Example section](#-orchestration-example-using-claudemdexample) for details on how to use it.
+1. Edit a file in `agents/<team>/`, or add one. The file name must match the `name` in its frontmatter. Keep the `description` short, because it loads in every session.
+2. Run `python3 scripts/sync_catalog.py`. It updates the plugin manifest and the tables in this README.
+3. If the agent is new, renamed or gone, update the index in `CLAUDE.md.example`.
+4. Try your version with `claude --plugin-dir .`
 
----
+## License
 
-## 🤔 Two Ways to Use This Agent Team: Direct Calls vs. Orchestration Framework
-
-You can use this agent collection in two ways. Choose the approach that best fits your task.
-
-| Aspect               | **Direct Agent Calls**                                                                                 | **Orchestration Framework Usage**                                                                                                     |
-| :------------------- | :----------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| **When to Use**      | For simple, focused, single-step tasks. (e.g., refactoring a function, reviewing a file for security). | For complex, multi-step missions requiring collaboration between multiple agents. (e.g., building a new feature, migrating a system). |
-| **Who Orchestrates** | **You** are the orchestrator. You manually select and call the appropriate agent.                      | **Claude** becomes the orchestrator, guided by the rules in `CLAUDE.md.example`. It automatically plans and delegates tasks.          |
-| **Pros**             | No setup required. Fast and direct for simple jobs.                                                    | Automates complex planning and coordination, significantly reducing your workload.                                                    |
-| **Cons**             | You are responsible for managing all steps and context for complex tasks.                              | Requires a one-time setup of copying `CLAUDE.md.example` to `~/.claude/CLAUDE.md`.                                                    |
-
----
-
-## 📂 Project Structure
-
-All agents are organized into professional teams within the `agents/` directory.
-
-```
-/
-│
-├── agents/
-│   ├── 🧭 orchestration/      # Project Leadership & Planning
-│   ├── 🏗️ architecture/       # System Foundation Design
-│   ├── 💻 development/        # Core Feature Implementation
-│   ├── 🛡️ quality-assurance/  # Quality & Security Audits
-│   ├── 🚀 devops-infra/       # Deployment & Infrastructure
-│   ├── ✍️ language-experts/    # Language-Specific Expertise
-│   ├── 🎨 design/             # User Experience & Interface
-│   ├── 📝 content-docs/       # Technical Documentation
-│   ├── 🔬 specialized-domains/ # Niche Industry Expertise
-│   └── 🛠️ specialized-tools/    # Specific Platform & Tool Mastery
-│
-├── CLAUDE.md.example         # Advanced: Example AI Rule Book
-├── LICENSE
-└── README.md
-```
-
----
-
-## Agent Orchestra Index: Passive Context for Retrieval-Led Selection
-
-The `CLAUDE.md.example` includes an **Agent Orchestra Index** inspired by [Vercel's passive-context guidance](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals): keep a small, always-available index in the root context, then retrieve the full specialist prompt only when it is relevant.
-
-### Why This Exists
-
-The goal is not to inline every agent prompt into `CLAUDE.md.example`.
-
-The goal is to keep a compressed directory of:
-
-1. **Concrete retrieval paths** to the full prompt files under `./agents/...`
-2. **Lightweight routing hints** that help identify candidate specialists
-3. **A retrieval-led workflow**: find the right file, read it, then apply it
-
-This keeps the passive context compact while still making specialist prompts cheap to find and hard to overlook.
-
-### Maintenance Workflow
-
-The index in `CLAUDE.md.example` is maintained as a static example block.
-
-When you add, rename, move, or materially rewrite agent prompts, update that index in the same change so the listed paths and routing hints stay aligned with the current catalog.
-
----
-
-## 👑 Orchestration Example: Using `CLAUDE.md.example`
-
-> **⚠️ Important:** The following sections and the `CLAUDE.md.example` file demonstrate **one possible way** to orchestrate this team of specialist agents. This is a powerful but optional framework. You are encouraged to adapt it, build your own, or integrate these agents into your existing workflow.
-
-The provided framework turns Claude into a project manager that can automatically triage tasks, delegate to the correct specialists, and manage complex workflows, all while waiting for your approval.
-
-### How to Apply the Example Framework
-
-```bash
-# First, backup your existing global rules, if any
-cp ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.backup
-
-# Apply the orchestration framework
-cp CLAUDE.md.example ~/.claude/CLAUDE.md
-```
-
-Now, Claude will use the rules in the example file to manage the agent team in this project.
-
-### Example in Action
-
-With the framework active, interactions look like this:
-
-**Simple Task:**
-
-```
-You: "Fix the login bug"
-
-Claude: "📋 EXECUTION PLAN
-         ════════════════
-         Classification: Simple
-         Assigned to: @debugger
-         Plan: Analyze login flow, identify bug, implement fix
-         ⚠️ AWAITING APPROVAL"
-
-You: "approved"
-Claude: "🔄 @debugger investigating login issue..."
-```
-
-**Complex Mission:**
-
-```
-You: "Build a real-time chat system"
-
-Claude: "📋 EXECUTION PLAN
-         ════════════════
-         Classification: Complex Mission
-         Assigned to: @tech-lead-orchestrator
-         ...
-         Agent List:
-         @api-architect, @backend-architect, @react-expert, @security-auditor
-         ⚠️ AWAITING APPROVAL"
-
-You: "proceed"
-Claude: "Executing approved blueprint... 🔄 Step 1/4..."
-```
-
-### Framework Details & Real-World Examples
-
-<details>
-<summary>Click to expand for detailed framework logic and examples</summary>
-
-The framework is designed around a clear command structure and execution flow to ensure efficient and safe operation.
-
-#### 🎯 Model Optimization Strategy
-
-The framework intelligently assigns models based on cognitive demands:
-
-- **Opus Model (Strategic Roles):** Used for complex system design, multi-agent coordination, security analysis, and architectural planning. (13 agents)
-- **Sonnet Model (Implementation Roles):** Used for feature development, framework-specific code, tool integration, and content creation. (32 agents)
-
-This optimization delivers **faster execution** for implementation tasks while maintaining **deep analytical capability** for strategic decisions.
-
-#### 🔄 How It Works: The Enhanced Execution Framework
-
-**Phase 1: Intelligent Triage & Authorization**
-When you submit a request, Claude (acting as gatekeeper):
-
-1.  **Classifies complexity** - Simple task (1-2 files) or complex mission (3+ files).
-2.  **Delegates to specialists** - Routes to the appropriate agent or the `tech-lead-orchestrator`.
-3.  **Presents execution plan** - Shows you exactly what will happen.
-4.  **Waits for approval** - No execution without your explicit "approved" or "proceed".
-
-**Phase 2: Coordinated Execution with Progress Tracking**
-
-- **Critical Protocol:** All agent communication goes through the Task tool, the Tech Lead only creates blueprints (never executes), and Claude manages all execution after your approval.
-
-**Phase 3: Enhanced Quality Assurance**
-
-- Built-in quality gates include model-optimized reviews, parallel execution for independent tasks, and automatic error recovery.
-
-**Phase 4: Smart Agent Authority**
-
-- A clear command structure ensures specialists stay in their lane and the `tech-lead-orchestrator` focuses only on planning.
-
-#### 🎬 Real-World Examples
-
-**Example 1: E-Commerce Payment System**
-
-- **You:** "Add Stripe checkout to my online store with subscription support"
-- **Result:** A secure, PCI-compliant payment system with subscription management, built by a coordinated team of `Code Archaeologist`, `API Architect`, `Security Auditor`, `Payment Integration` expert, `Backend Architect`, `Django Expert`, `React Expert`, and `Test Automator`.
-
-**Example 2: Mobile App Performance Crisis**
-
-- **You:** "Our React Native app is freezing on the product list screen"
-- **Result:** App performance improved by 400% after `Debugger`, `Mobile Developer`, `Performance Engineer`, `React Expert`, and `Database Optimizer` diagnose and fix an infinite re-render loop and N+1 query problem.
-
-**Example 3: Legacy System Modernization**
-
-- **You:** "Migrate our 10-year-old PHP monolith to microservices"
-- **Result:** A successful migration to 12 microservices with 99.9% uptime, orchestrated by the `Tech Lead` and executed by `Legacy Modernizer`, `Code Archaeologist`, `Cloud Architect`, `Backend Architect`, `API Architect`, `DevOps Engineer`, `Laravel Expert`, `Database Optimizer`, `Test Automator`, and `Security Auditor`.
-
-#### 🔧 Troubleshooting
-
-**Problem**: Agents aren't coordinating or the tech-lead is trying to execute code directly.
-**Solution**: Ensure you have applied the orchestration framework from `CLAUDE.md.example` to your global `~/.claude/CLAUDE.md` file.
-
-**Problem**: Conflicts with existing `CLAUDE.md` instructions.
-**Solution**: Carefully merge the key "ORCHESTRATION", "PROTOCOL", and "EXECUTION" sections from our example into your existing rules.
-
-</details>
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
