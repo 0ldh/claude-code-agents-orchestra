@@ -80,6 +80,8 @@ Agent List:
 Reply "approved" or "proceed" to continue
 ```
 
+In a [test with 84 requests](evals/routing/README.md), every plan had the right specialists.
+
 To change how one request is handled, start your message with `direct:` to skip the workflow, `force plan:` to plan a simple task as if it were complex, or `skip approval:` to run without waiting.
 
 Waiting for approval is an instruction Claude follows, not a lock. If nothing may change before you agree, also turn on [plan mode](https://code.claude.com/docs/en/permission-modes).

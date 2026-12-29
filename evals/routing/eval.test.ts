@@ -111,4 +111,6 @@ console.log(JSON.stringify({ type: 'result', subtype: 'success', is_error: false
   assert.match(up.stdout, /^2 of 2 sessions to run/m);
   assert.match(up.stdout, /^\| now \| 50% \(1\/2\) \|/m);
   assert.match(run(...args).stdout, /^0 of 2 sessions to run/m);
+  // Without --tasks this would be a different run, so the finished one must not pass for it.
+  assert.match(run(...args.toSpliced(args.indexOf('--tasks'), 2)).stderr, /holds a run with other options/);
 });

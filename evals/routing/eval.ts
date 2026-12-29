@@ -288,10 +288,13 @@ const dirs = opts.dir.split(',').map((d) => resolve(d));
 
 if (command !== 'score') {
   const path = join(dirs[0], 'manifest.json');
-  if (command === 'prepare' && existsSync(path)) stop(`${dirs[0]} already holds a run. Choose a new folder.`);
-  if (opts.config.length === 0 && !existsSync(path)) stop(USAGE);
-  const manifest: Manifest = existsSync(path) ? readJson(path) : plan(command === 'run' ? 1 : count('batch'));
+  const started = existsSync(path);
+  if (command === 'prepare' && started) stop(`${dirs[0]} already holds a run. Choose a new folder.`);
+  if (opts.config.length === 0 && !started) stop(USAGE);
+  const planned = opts.config.length > 0 ? plan(command === 'run' ? 1 : count('batch')) : undefined;
+  const manifest: Manifest = started ? readJson(path) : planned!;
   if (command === 'run' && manifest.runs.some((r) => 'm2' in r.requests)) stop(`${dirs[0]} holds briefs for subagents. Choose a new folder.`);
+  if (planned && JSON.stringify(planned) !== JSON.stringify(manifest)) stop(`${dirs[0]} holds a run with other options. Repeat that command, or choose a new folder.`);
   mkdirSync(dirs[0], { recursive: true });
   writeFileSync(path, `${JSON.stringify(manifest, null, 1)}\n`);
   if (command === 'prepare') writeBriefs(dirs[0], manifest);

@@ -6,16 +6,16 @@ Run it after you change `CLAUDE.md.example` or an agent's `description`.
 
 ## Run it
 
-You need Node.js 22.18 or later and a signed-in `claude`. Compare your version with `main`, starting with two requests:
+You need Node.js 22.18 or later and a signed-in `claude`. From the root of the repository, compare your version with `main`, starting with two requests:
 
 ```bash
-git worktree add /tmp/before main
-node eval.ts run --dir /tmp/eval-try --config before=/tmp/before --config after=../.. --tasks ko-modal-focus,paid-plans
+git worktree add --detach ../orchestra-main main
+node evals/routing/eval.ts run --dir ../routing-try --config before=../orchestra-main --config after=. --tasks ko-modal-focus,paid-plans
 ```
 
-Without `--tasks` it sends all 84 requests to each version. Every request is its own Claude Code session and counts toward your usage. If it stops halfway, repeat the same command to continue.
+For the full test, leave out `--tasks` and give `--dir` a new folder. It sends all 84 requests to each version. Every request is its own Claude Code session and counts toward your usage. If it stops halfway, repeat the same command to continue.
 
-`node eval.ts` lists the options, such as `--model`, or `--installed quality-assurance` to test with one team of agents. `npm test` checks the eval itself without calling Claude.
+`node evals/routing/eval.ts` lists the options, such as `--model`, or `--installed quality-assurance` to test with one team of agents. `node --test evals/routing/eval.test.ts` checks the eval itself without calling Claude.
 
 If `claude -p` can't sign in, for example in a cloud session, use `prepare` instead of `run`. It writes briefs that a Claude Code session can hand to its subagents, and `score` reads their replies.
 
