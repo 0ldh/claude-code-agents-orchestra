@@ -23,6 +23,8 @@ On a version older than 2.1.275, run these two commands instead:
 /plugin install orchestra@agents-orchestra
 ```
 
+If Claude Code asks, confirm the marketplace and pick **Install for you**, which covers every project on your computer.
+
 To check that it worked, type `@code-rev` in the prompt. `orchestra:code-reviewer (agent)` appears in the list.
 
 Only want a few of the agents? You can [copy them by hand](#copy-agents-by-hand) instead.
@@ -242,6 +244,8 @@ claude plugin marketplace remove agents-orchestra   # removes the plugin too
 ```
 
 Then run `/reload-plugins` or start a new session.
+
+Updates aren't automatic. To change that, run `/plugin`, select `agents-orchestra` in the **Marketplaces** tab and turn on auto-update.
 
 ## Copy agents by hand
 
