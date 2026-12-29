@@ -138,7 +138,8 @@ export function readPlan(reply: string, agentNames: string[]): Plan | null {
     const end = lines.findIndex((line) => END_OF_LIST.test(line));
     for (const line of end === -1 ? lines : lines.slice(0, end)) {
       // An agent that is only mentioned in a to-do ("hand over to @test-automator") owns no work, so read up to the first colon or dash.
-      parts.push(namesIn(withoutPrefix(line, agentNames).split(/[:：—–]|\s-\s/)[0], agentNames));
+      const item = line.replace(/^\s*(?:[-*+•]|\d+[.)])\s+/, '');
+      parts.push(namesIn(withoutPrefix(item, agentNames).split(/[:：—–]|\s-\s/)[0], agentNames));
     }
   }
   return {

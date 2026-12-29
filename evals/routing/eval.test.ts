@@ -27,6 +27,7 @@ test('readPlan finds who owns the work', () => {
     ['plain names', planFor('[@react-expert]: fix it'), ['tech-lead-orchestrator', 'react-expert']],
     ['plugin names', planFor('- [@orchestra:react-expert]: fix it'), ['tech-lead-orchestrator', 'react-expert']],
     ['no @', planFor('- `orchestra:react-expert`: fix it\n- debugger — find it'), ['tech-lead-orchestrator', 'react-expert', 'debugger']],
+    ['an indented list', planFor('  - @react-expert: fix it\n\t- @debugger - find it\n  1. @test-automator: test it'), ['tech-lead-orchestrator', 'react-expert', 'debugger', 'test-automator']],
     ['Korean headings', '**담당:** @orchestra:react-expert\n\n**에이전트 목록:**\n- [@orchestra:debugger]: 원인 찾기\n\n⚠️ **승인 대기 중**\n@test-automator', ['react-expert', 'debugger']],
     ['an agent inside a to-do', planFor('[@react-expert]: fix it, then hand over to @test-automator'), ['tech-lead-orchestrator', 'react-expert']],
     ['a remark in brackets', 'Assigned to: @Plan (no tech-lead-orchestrator is installed)', []],
