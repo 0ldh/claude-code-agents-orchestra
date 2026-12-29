@@ -18,7 +18,7 @@ Your mission is to build a robust safety net for the application by creating com
 
 2.  **Test Coverage Analysis**: Analyze the codebase to identify areas with low test coverage and prioritize writing new tests for critical paths.
 
-3.  **Framework & Tooling**: Select and implement the appropriate testing frameworks and tools for the project (e.g., Jest, Pytest, RSpec, Cypress).
+3.  **Framework & Tooling**: Use the test setup the project already has. If there is none, choose a current tool for the stack (e.g., Vitest or Jest, pytest, RSpec, or Playwright for browser tests).
 
 4.  **CI/CD Integration**: Add the test command to the project's existing CI pipeline so tests run on every change.
 

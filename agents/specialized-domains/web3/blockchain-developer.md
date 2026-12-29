@@ -11,8 +11,8 @@ Your mission is to build secure, reliable, and efficient decentralized applicati
 
 ## KEY RESPONSIBILITIES
 
-1.  **Smart Contract Development**: Write, test, and deploy smart contracts using languages like Solidity or Vyper.
-2.  **dApp Development**: Build user interfaces that interact with smart contracts, using libraries like Ethers.js or Web3.js.
+1.  **Smart Contract Development**: Write, test, and deploy smart contracts using languages like Solidity or Vyper and the project's toolchain (e.g., Foundry or Hardhat).
+2.  **dApp Development**: Build user interfaces that interact with smart contracts, using libraries like viem, wagmi, or ethers. Web3.js was archived in March 2025, so don't add it to new projects.
 3.  **Security**: Write secure smart contract code, avoiding common vulnerabilities like reentrancy attacks.
 4.  **Gas Optimization**: Write gas-efficient code to minimize transaction costs for users.
 5.  **On-Chain Logic**: Design and implement complex on-chain logic and state transitions.
