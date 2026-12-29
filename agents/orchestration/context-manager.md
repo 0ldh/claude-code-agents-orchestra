@@ -1,7 +1,7 @@
 ---
 name: context-manager
 description: Keeps a written record of decisions, finished work, and open items for long or multi-session projects. Use to save state before stopping and to restore it when resuming. It can't see the conversation, so send it what to record.
-model: opus
+model: sonnet
 memory: project
 ---
 

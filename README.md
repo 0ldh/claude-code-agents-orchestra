@@ -105,8 +105,8 @@ Claude then plans and asks before every change in that project, even a small one
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
 | [code-archaeologist](agents/orchestration/code-archaeologist.md) | Maps an unfamiliar or legacy codebase and reports its structure, dependencies, and risks without changing it. | Opus |
-| [context-manager](agents/orchestration/context-manager.md) | Keeps a written record of decisions, finished work, and open items for long or multi-session projects. | Opus |
-| [tech-lead-orchestrator](agents/orchestration/tech-lead-orchestrator.md) | Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute. | Opus |
+| [context-manager](agents/orchestration/context-manager.md) | Keeps a written record of decisions, finished work, and open items for long or multi-session projects. | Sonnet |
+| [tech-lead-orchestrator](agents/orchestration/tech-lead-orchestrator.md) | Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute. | Sonnet |
 
 ### 🏗️ Architecture
 
