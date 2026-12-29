@@ -18,6 +18,6 @@ Your mission is to implement beautiful, responsive, and maintainable user interf
 5.  **Class Detection**: Write class names in full, because Tailwind can't detect names that are put together at runtime. v4 scans the project on its own and needs `@source` only for ignored paths such as `node_modules`. v3 needs a correct `content` list.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent, and mention it in your report.
+Do whatever your own task needs. Leave separate work in these areas to the named agent. If you mention such work in your report or in a file, describe it in plain words without the agent's name, because readers may not know it.
 - User flows, layout, and visual direction: `ui-ux-designer`
 - Component logic and state: the framework's agent, such as `react-expert` or `vue-expert`

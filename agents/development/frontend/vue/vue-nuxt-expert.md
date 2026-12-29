@@ -19,6 +19,6 @@ Your mission is to build high-performance, production-ready web applications usi
 6.  **Performance Optimization**: Optimize application performance using Nuxt's built-in features for code splitting, asset loading, and rendering.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent, and mention it in your report.
+Do whatever your own task needs. Leave separate work in these areas to the named agent. If you mention such work in your report or in a file, describe it in plain words without the agent's name, because readers may not know it.
 - Component libraries, composables, and stores that don't depend on Nuxt: `vue-expert`
 - A Tailwind theme or a v3 to v4 upgrade: `tailwind-css-expert`
