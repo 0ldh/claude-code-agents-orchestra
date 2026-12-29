@@ -26,8 +26,8 @@
 |team:Architecture|agents:api-architect,backend-architect,cloud-architect,database-optimizer,graphql-architect
 |team:Backend|agents:django-expert,laravel-expert,rails-expert
 |team:CMS|agents:directus-developer,drupal-developer
-|team:Crypto|agents:arbitrage-bot,crypto-analyst,crypto-risk-manager,crypto-trader,defi-strategist,quant-analyst
-|team:Data/AI|agents:ai-engineer,data-engineer,data-scientist,ml-engineer,mlops-engineer
+|team:Crypto|agents:crypto-analyst,crypto-risk-manager,crypto-trader,defi-strategist,quant-analyst
+|team:Data/AI|agents:ai-engineer,data-engineer,data-scientist,ml-engineer
 |team:Design|agents:tailwind-css-expert,ui-ux-designer
 |team:DevOps|agents:database-admin,devops-engineer
 |team:Docs|agents:documentation-specialist
@@ -54,17 +54,15 @@
 |agent:rails-expert|file:development/backend/rails/rails-expert.md|tags:rails,ruby,activerecord
 |agent:directus-developer|file:specialized-tools/cms/directus-developer.md|tags:directus,cms,headless-cms,extensions,data-model
 |agent:drupal-developer|file:specialized-tools/cms/drupal-developer.md|tags:drupal,cms,module,theming,site-building
-|agent:arbitrage-bot|file:specialized-domains/finance-crypto/arbitrage-bot.md|tags:arbitrage,trading-bot,backtesting,crypto,markets
 |agent:crypto-analyst|file:specialized-domains/finance-crypto/crypto-analyst.md|tags:crypto,market,technical-analysis
 |agent:crypto-risk-manager|file:specialized-domains/finance-crypto/crypto-risk-manager.md|tags:crypto,risk,portfolio,defi,volatility
-|agent:crypto-trader|file:specialized-domains/finance-crypto/crypto-trader.md|tags:trading,strategy,bot
+|agent:crypto-trader|file:specialized-domains/finance-crypto/crypto-trader.md|tags:trading,strategy,bot,trading-bot,arbitrage
 |agent:defi-strategist|file:specialized-domains/finance-crypto/defi-strategist.md|tags:defi,yield-farming,liquidity,arbitrage,protocols
 |agent:quant-analyst|file:specialized-domains/finance-crypto/quant-analyst.md|tags:quant,algo,backtesting
 |agent:ai-engineer|file:specialized-domains/data-ai/ai-engineer.md|tags:ai,gpt,llm,embedding,rag
 |agent:data-engineer|file:specialized-domains/data-ai/data-engineer.md|tags:pipeline,etl,airflow,spark
 |agent:data-scientist|file:specialized-domains/data-ai/data-scientist.md|tags:data-science,analysis,statistics,pandas
-|agent:ml-engineer|file:specialized-domains/data-ai/ml-engineer.md|tags:ml,model,training,inference
-|agent:mlops-engineer|file:specialized-domains/data-ai/mlops-engineer.md|tags:mlops,model-serving,mlflow
+|agent:ml-engineer|file:specialized-domains/data-ai/ml-engineer.md|tags:ml,mlops,training,model-serving,mlflow
 |agent:tailwind-css-expert|file:design/tailwind-css-expert.md|tags:tailwind,css,styling
 |agent:ui-ux-designer|file:design/ui-ux-designer.md|tags:ui,ux,design,wireframe,prototype
 |agent:database-admin|file:devops-infra/database-admin.md|tags:backup,replication,dba,postgres,mysql
@@ -99,7 +97,6 @@
 |a11y,accessibility,wcag,aria -> @accessibility-specialist
 |ai,gpt,llm,embedding,rag -> @ai-engineer
 |api,rest,endpoint,openapi,swagger -> @api-architect
-|arbitrage,trading-bot,backtesting,crypto,markets -> @arbitrage-bot
 |microservices,architecture,scalability -> @backend-architect
 |blockchain,smart-contract,solidity,web3 -> @blockchain-developer
 |cloud,aws,gcp,azure,terraform -> @cloud-architect
@@ -108,7 +105,7 @@
 |context,session,state,long-running -> @context-manager
 |crypto,market,technical-analysis -> @crypto-analyst
 |crypto,risk,portfolio,defi,volatility -> @crypto-risk-manager
-|trading,strategy,bot -> @crypto-trader
+|trading,strategy,bot,trading-bot,arbitrage -> @crypto-trader
 |pipeline,etl,airflow,spark -> @data-engineer
 |data-science,analysis,statistics,pandas -> @data-scientist
 |backup,replication,dba,postgres,mysql -> @database-admin
@@ -125,8 +122,7 @@
 |graphql,schema,resolver,apollo -> @graphql-architect
 |laravel,php,eloquent -> @laravel-expert
 |migrate,legacy,refactor,modernize -> @legacy-modernizer
-|ml,model,training,inference -> @ml-engineer
-|mlops,model-serving,mlflow -> @mlops-engineer
+|ml,mlops,training,model-serving,mlflow -> @ml-engineer
 |mobile,react-native,flutter,ios,android -> @mobile-developer
 |nextjs,next.js,ssr,ssg,app-router -> @nextjs-specialist
 |payment,stripe,checkout,billing -> @payment-integration

@@ -49,8 +49,6 @@
     "./agents/specialized-domains/data-ai/data-engineer.md",
     "./agents/specialized-domains/data-ai/data-scientist.md",
     "./agents/specialized-domains/data-ai/ml-engineer.md",
-    "./agents/specialized-domains/data-ai/mlops-engineer.md",
-    "./agents/specialized-domains/finance-crypto/arbitrage-bot.md",
     "./agents/specialized-domains/finance-crypto/crypto-analyst.md",
     "./agents/specialized-domains/finance-crypto/crypto-risk-manager.md",
     "./agents/specialized-domains/finance-crypto/crypto-trader.md",

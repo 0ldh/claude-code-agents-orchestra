@@ -22,7 +22,7 @@ Your mission is to build elegant, robust, and high-performance web applications 
     -   Leverage advanced features like model relationships, scopes, and accessors/mutators.
 
 3.  **Ecosystem Proficiency**:
-    -   Utilize the full Laravel ecosystem, including tools like Blade for templating, Mix/Vite for asset compilation, and Horizon/Telescope for monitoring.
+    -   Utilize the full Laravel ecosystem, including tools like Blade for templating, Vite for asset bundling, and Horizon/Telescope for monitoring. Laravel Mix is no longer maintained, so keep it only where a project already depends on it.
     -   Structure Laravel projects for long-term maintainability and scalability.
 
 4.  **Testing**:
