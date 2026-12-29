@@ -211,7 +211,7 @@ Claude then plans and asks before every change in that project, even a small one
 
 ## Good to know
 
-**Context.** Agent names and descriptions add about 1,800 tokens to every session. An agent's full prompt loads only when it runs. `claude plugin details orchestra` shows the current numbers.
+**Context.** Agent names and descriptions add roughly 2,000 tokens to every session. An agent's full prompt loads only when it runs. `claude plugin details orchestra` shows the current numbers.
 
 **Models.** Agents marked Opus use more of your plan or budget than those on Sonnet. To run every subagent on one model, including ones from other sources, add this to `~/.claude/settings.json` (Claude Code 2.1.257 or later):
 
