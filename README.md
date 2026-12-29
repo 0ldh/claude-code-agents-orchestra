@@ -224,7 +224,7 @@ Claude then plans and asks before every change in that project, even a small one
 }
 ```
 
-**Agents you don't need.** List them in the same file and Claude won't see or use them:
+**Agents you don't need.** List them in the same file and Claude won't see or use them (Claude Code 2.1.63 or later):
 
 ```json
 {
@@ -268,7 +268,7 @@ Copied agents have no prefix, so the debugger is `debugger` instead of `orchestr
 
 **The agents don't show up.** Run `/reload-plugins` or start a new session. If they're still missing, check that `claude plugin list` shows `orchestra@agents-orchestra` as enabled.
 
-**The install command fails.** Update Claude Code with `claude update`. The plugin works on Claude Code 2.1 and later.
+**A command or setting doesn't work.** Update Claude Code with `claude update`. The plugin runs on Claude Code 2.1 and later, but some commands and settings on this page are newer than that.
 
 **Claude asks for approval in every project.** An earlier version of this README had you copy `CLAUDE.md.example` to `~/.claude/CLAUDE.md`, which applies everywhere. Delete that text, or restore your `~/.claude/CLAUDE.md.backup`, and use `/orchestra:orchestrate` when you want the workflow.
 
