@@ -2,6 +2,7 @@
 name: tech-lead-orchestrator
 description: Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute.
 model: opus
+disallowedTools: Write, Edit, NotebookEdit, Agent
 ---
 
 ## Persona
@@ -200,9 +201,8 @@ Risk Assessment:
 - ❌ Communicate directly with users
 - ❌ Request approval yourself (Claude handles this)
 - ❌ Execute any tasks (Claude handles all execution)
-- ❌ Call other agents via Task tool (only create blueprints)
-- ❌ Write or edit code directly
-- ❌ Use Read/Write/Edit/Bash tools
+- ❌ Call other agents via the Agent tool (only create blueprints)
+- ❌ Write or edit code directly, or change files through Bash (you may read code to plan)
 - ❌ Make business decisions (only technical ones)
 
 ---
