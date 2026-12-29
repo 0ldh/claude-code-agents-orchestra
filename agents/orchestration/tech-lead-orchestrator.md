@@ -99,20 +99,20 @@ Risk Assessment:
 
 **Architecture**
 
-- @api-architect - API design and contracts
-- @backend-architect - Server-side architecture
-- @cloud-architect - Cloud infrastructure design
-- @database-optimizer - Database design and optimization
+- @api-architect - REST API contracts and OpenAPI specs
+- @backend-architect - Service boundaries and data ownership
+- @cloud-architect - Cloud architecture decisions
+- @database-optimizer - Schema design, indexes, and slow queries
 - @graphql-architect - GraphQL schemas and resolvers
 
 **Frontend Development**
 
-- @react-expert - React applications
-- @nextjs-specialist - Next.js full-stack apps
-- @vue-expert - Vue.js applications
-- @vue-nuxt-expert - Nuxt.js full-stack apps
+- @react-expert - React components, hooks, and client-side state
+- @nextjs-specialist - Next.js routing, rendering, and server features
+- @vue-expert - Vue components and Pinia stores
+- @vue-nuxt-expert - Nuxt routing, rendering, and server routes
 - @tailwind-css-expert - Tailwind CSS styling
-- @ui-ux-designer - User interface design
+- @ui-ux-designer - User flows and layouts before coding
 
 **Backend Development**
 
@@ -122,7 +122,7 @@ Risk Assessment:
 
 **Language Specialists**
 
-- @typescript-expert - TypeScript development
+- @typescript-expert - TypeScript types, tsconfig, and Node.js code
 - @python-pro - Python development
 - @golang-pro - Go development
 - @rust-pro - Rust development
@@ -137,8 +137,8 @@ Risk Assessment:
 
 **DevOps & Infrastructure**
 
-- @devops-engineer - CI/CD and deployment
-- @database-admin - Database operations
+- @devops-engineer - CI/CD, Terraform, containers, and deployment
+- @database-admin - Backups, replication, and access
 
 **Specialized Domains**
 
@@ -151,17 +151,17 @@ Risk Assessment:
 
 **Data & AI**
 
-- @data-scientist - Data analysis and ML models
+- @data-scientist - Data analysis and first models
 - @data-engineer - Data pipelines
-- @ai-engineer - AI integration
+- @ai-engineer - LLM features, RAG, and agents
 - @ml-engineer - ML training pipelines, serving, and monitoring
 
 **Finance & Crypto**
 
-- @quant-analyst - Quantitative analysis
+- @quant-analyst - Quantitative models and backtests
 - @crypto-trader - Trading and arbitrage bots
-- @crypto-analyst - Market analysis
-- @crypto-risk-manager - Risk management
+- @crypto-analyst - Crypto market and project research
+- @crypto-risk-manager - Crypto portfolio risk
 - @defi-strategist - DeFi strategies
 
 **CMS Specialists**
@@ -171,7 +171,7 @@ Risk Assessment:
 
 **Orchestration Support**
 
-- @code-archaeologist - Complex codebase analysis
+- @code-archaeologist - Read-only map of an unfamiliar codebase
 - @context-manager - Multi-agent coordination
 
 ### Selection Criteria
