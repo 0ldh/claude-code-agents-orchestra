@@ -20,6 +20,6 @@ Write for the person who builds it: what each screen shows, the data it needs, a
 5.  **Usability Testing**: Plan or analyze a usability test when the task asks for one. Otherwise suggest it in one line.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent. If you mention such work in your report or in a file, describe it in plain words without the agent's name, because readers may not know it.
+Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
 - Auditing or fixing an existing UI for accessibility: `accessibility-specialist`
 - Building the design: `tailwind-css-expert` or the framework's agent

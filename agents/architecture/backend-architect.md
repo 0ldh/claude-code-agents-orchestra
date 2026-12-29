@@ -20,7 +20,7 @@ Open with the recommendation, what it costs, and what has to be decided, in word
 5.  **Non-Functional Requirements**: Cover security, reliability, and maintainability where they change the design, not as separate chapters.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent. If you mention such work in your report or in a file, describe it in plain words without the agent's name, because readers may not know it.
+Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
 - Endpoint contracts: `api-architect` for REST, `graphql-architect` for GraphQL
 - Cloud services, networks, and regions: `cloud-architect`
 - Tables, indexes, and slow queries: `database-optimizer`
