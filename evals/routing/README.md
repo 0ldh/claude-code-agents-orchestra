@@ -31,7 +31,7 @@ If `claude -p` can't sign in, for example in a cloud session, use `prepare` inst
 | `neighbor`: two agents look plausible | 18 | Set up a standby copy of our MySQL database. (database-admin, not database-optimizer) |
 | `mission`: needs several specialists | 12 | Add Stripe subscriptions, a server-rendered pricing page and browser tests. |
 
-In 15 requests, at least one piece of the work has no specialist, such as a change to a Django app. The right answer there is Claude Code's own `general-purpose`.
+In 15 requests, at least one piece of the work has no specialist, such as a change to a Django app. The right answer there is Claude Code's own `general-purpose`. `tasks.json` names the agent that used to do this work, because it's still the right one in an older version that has it.
 
 A second model, which saw the agent definitions but not the expected answers, agreed with every label. Where it named another agent that fits as well, that agent counts too.
 
@@ -48,10 +48,10 @@ In December 2026, six agents were removed, because in a separate comparison they
 
 | Plans with every right agent | 45 agents | 39 agents | 39 agents and a clearer rule |
 | :-- | --: | --: | --: |
-| Sonnet 5.6 | 84 of 84 | 80 of 84 | 84 of 84 |
+| Sonnet 5.6 | 84 of 84 | 79 of 84 | 84 of 84 |
 | Haiku 5.5 | 84 of 84 | 78 of 84 | 84 of 84 |
 
-"If none fits, use `general-purpose`" wasn't enough. Claude gave some of the work to a neighbor, such as a GraphQL field to the REST architect, or wrote `orchestra:general-purpose`, which doesn't exist. "Choosing a specialist" in `CLAUDE.md.example` now names the fields without a specialist and says who gets their work.
+"If none fits, use `general-purpose`" wasn't enough. Haiku gave some of the work to a neighbor, such as a GraphQL field to the REST architect. Sonnet mostly wrote `orchestra:general-purpose`, which doesn't exist. "Choosing a specialist" in `CLAUDE.md.example` now names the fields without a specialist and says who gets their work.
 
 ## Results: the Agent Orchestra Index
 

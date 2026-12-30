@@ -14,7 +14,7 @@ export interface Task {
   group: (typeof GROUPS)[number];
   lang: 'en' | 'ko';
   prompt: string;
-  /** One inner list per piece of work. Any agent in it is right for that piece. general-purpose means that no specialist fits. */
+  /** One inner list per piece of work. Any agent in it is right for that piece. A removed agent stands for general-purpose where it is gone. */
   needs: string[][];
   /** Agents the request is easily mistaken for. */
   decoys?: string[];
@@ -30,7 +30,7 @@ export interface Agent {
 export interface Plan {
   /** Agents from agents/, first the "Assigned to" line, then the owners in the "Agent List". */
   agents: string[];
-  /** @names that neither agents/ nor Claude Code has. */
+  /** Names that neither agents/ nor Claude Code has. */
   unknown: string[];
 }
 
@@ -70,18 +70,15 @@ const NOT_SPECIALISTS = new Set(['tech-lead-orchestrator', 'code-archaeologist',
 /** Agents that come with Claude Code. */
 const BUILT_IN = new Set(['claude', 'claude-code-guide', 'explore', FALLBACK, 'plan', 'statusline-setup']);
 
-/** Merged and removed agents. Old checkouts still have them, and there they are right as well. */
-const REPLACED_BY: Record<string, string> = {
+/** Merged agents. Old checkouts still have them, and there they are right as well. */
+const MERGED_INTO: Record<string, string> = {
   'mlops-engineer': 'ml-engineer',
   'arbitrage-bot': 'crypto-trader',
-  'accessibility-specialist': FALLBACK,
-  'defi-strategist': FALLBACK,
-  'devops-engineer': FALLBACK,
-  'django-expert': FALLBACK,
-  'graphql-architect': FALLBACK,
-  'python-pro': FALLBACK,
 };
-export const canonical = (name: string): string => REPLACED_BY[name] ?? name;
+export const canonical = (name: string): string => MERGED_INTO[name] ?? name;
+
+/** Removed agents. In a checkout without them, their work goes to general-purpose. */
+const REMOVED = new Set(['accessibility-specialist', 'defi-strategist', 'devops-engineer', 'django-expert', 'graphql-architect', 'python-pro']);
 
 export function loadCatalog(agentsDir: string): Agent[] {
   const files = readdirSync(agentsDir, { recursive: true, encoding: 'utf8' }).filter((p) => p.endsWith('.md'));
@@ -97,7 +94,7 @@ export function loadCatalog(agentsDir: string): Agent[] {
 }
 
 export function validateTasks(tasks: Task[], agentNames: string[]): string[] {
-  const known = new Set([...agentNames.map(canonical), FALLBACK]);
+  const known = new Set([...agentNames.map(canonical), ...REMOVED, FALLBACK]);
   const problems: string[] = [];
   const seen = new Set<string>();
   for (const { id, group, prompt, needs, decoys } of tasks) {
@@ -122,9 +119,15 @@ const ASSIGNED = /^[ \t*_>-]*(?:assigned to|담당(?:자|\s?에이전트)?|배�
 const AGENT_LIST = /^[ \t*_>#-]*(?:agent list|에이전트\s?(?:목록|리스트))[ \t*_]*[:：]?/im;
 const END_OF_LIST = /awaiting approval|승인\s?대기|^\s*#{1,6}\s|^\s*reply\s/i;
 
-/** "@orchestra:react-expert", "orchestra:react-expert" (installed as a plugin) and "@agent-react-expert" (a typed mention) all mean react-expert. */
+/**
+ * "@orchestra:react-expert", "orchestra:react-expert" (installed as a plugin) and "@agent-react-expert" (a typed mention) all mean react-expert.
+ * Claude Code's own agents have no prefix, so "orchestra:general-purpose" becomes "@orchestra-general-purpose", a name that no agent has.
+ */
 function withoutPrefix(text: string, agentNames: string[]): string {
-  return text.replace(/@agent-/g, '@').replace(/\b[a-z][a-z0-9-]*:([a-z][a-z0-9-]*)/g, (whole, name) => (agentNames.includes(name) ? name : whole));
+  return text.replace(/@agent-/g, '@').replace(/(@?)\b([a-z][a-z0-9-]*):([a-z][a-z0-9-]*)/g, (whole, at, prefix, name) => {
+    if (agentNames.includes(name)) return at + name;
+    return BUILT_IN.has(name) && !agentNames.includes(prefix) ? `@${prefix}-${name}` : whole;
+  });
 }
 
 function namesIn(text: string, agentNames: string[]): Plan {
@@ -163,14 +166,16 @@ export function readPlan(reply: string, agentNames: string[]): Plan | null {
 /** available: the agents this session can call. delegated: the agents it did call before it showed the plan. */
 export function score(task: Task, reply: string, agentNames: string[], available: string[], delegated: string[] = []): Score {
   const plan = readPlan(reply, agentNames);
-  const picked = [...new Set([...(plan?.agents ?? []), ...delegated.filter((n) => agentNames.includes(n)).map(canonical)])];
-  const right = new Set(task.needs.flat().map(canonical));
+  const called = namesIn(withoutPrefix(delegated.map((name) => `@${name}`).join(' '), agentNames), agentNames);
+  const picked = [...new Set([...(plan?.agents ?? []), ...called.agents])];
+  const needs = task.needs.map((names) => names.map((n) => (REMOVED.has(n) && !agentNames.includes(n) ? FALLBACK : canonical(n))));
+  const right = new Set(needs.flat());
   const specialists = picked.filter((name) => right.has(name) || !NOT_SPECIALISTS.has(name));
   const callable = new Set([...available.map(canonical), FALLBACK]);
-  const covered = task.needs.filter((names) => names.some((n) => specialists.includes(canonical(n)))).length;
+  const covered = needs.filter((names) => names.some((n) => specialists.includes(n))).length;
   return {
     covered,
-    hit: covered === task.needs.length,
+    hit: covered === needs.length,
     first: right.has(specialists[0]),
     decoy: (task.decoys ?? []).map(canonical).includes(specialists[0]),
     picked,
@@ -285,7 +290,7 @@ export function report(records: RunRecord[], tasks: Task[]): string {
         const bad = runs.filter((r) => !r.score.hit).map((r) => (r.score.noPlan ? 'no plan found' : r.score.picked.join(' + ') || 'no specialist'));
         return runs.length === 0 ? '–' : [`${runs.length - bad.length}/${runs.length}`, ...new Set(bad)].join(' · ');
       });
-      out.push(`| ${task.id} | ${task.group} | ${task.needs.map((n) => n.join(' or ')).join(' + ')} | ${row.join(' | ')} |`);
+      out.push(`| ${task.id} | ${task.group} | ${task.needs.map((names) => names.flatMap((n) => (REMOVED.has(n) ? [n, FALLBACK] : n)).join(' or ')).join(' + ')} | ${row.join(' | ')} |`);
     }
   }
   return out.join('\n');
@@ -317,7 +322,7 @@ export function parseStream(jsonl: string): Stream {
     if (event.type === 'assistant' && !event.parent_tool_use_id) {
       for (const block of event.message?.content ?? []) {
         if (block.type === 'tool_use' && ['Agent', 'Task'].includes(block.name) && block.input?.subagent_type) {
-          out.delegated.push(block.input.subagent_type.split(':').pop());
+          out.delegated.push(block.input.subagent_type);
         }
       }
     }

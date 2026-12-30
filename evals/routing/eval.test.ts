@@ -35,6 +35,10 @@ test('readPlan finds who owns the work', () => {
   ];
   for (const [name, reply, agents] of cases) assert.deepEqual(readPlan(reply, NAMES)?.agents, agents, name);
   assert.deepEqual(readPlan(planFor('@frontend: build it\n@general-purpose: the rest'), NAMES)?.unknown, ['frontend']);
+  // Claude Code's own agents have no prefix.
+  for (const reply of ['Assigned to: orchestra:general-purpose', 'Assigned to: @orchestra:general-purpose', 'Agent List:\n- `orchestra:general-purpose`: do it']) {
+    assert.deepEqual(readPlan(reply, NAMES), { agents: [], unknown: ['orchestra-general-purpose'] }, reply);
+  }
   assert.equal(readPlan('My agent list has only Explore and Plan, no debugger.', NAMES), null);
 });
 
@@ -56,10 +60,15 @@ test('score', () => {
   const fallback = score(nobody, planFor('@general-purpose: a'), NAMES, NAMES);
   assert.deepEqual([fallback.hit, fallback.first, fallback.uncallable], [true, true, []]);
   assert.deepEqual(score(nobody, planFor('@react-expert: a'), NAMES, NAMES).hit, false);
+  assert.deepEqual(['general-purpose', 'orchestra:general-purpose', 'Explore'].map((name) => score(nobody, 'Assigned to: @Plan', NAMES, NAMES, [name]).hit), [true, false, false]);
   assert.deepEqual(score(task([['react-expert']]), planFor('@general-purpose: a\n@react-expert: b'), NAMES, NAMES).extras, []);
   // Old checkouts still have merged and removed agents.
   assert.equal(score(task([['ml-engineer']]), 'Assigned to: @mlops-engineer', ['mlops-engineer'], ['mlops-engineer']).hit, true);
-  assert.equal(score(nobody, 'Assigned to: @django-expert', ['django-expert'], ['django-expert']).hit, true);
+  const django = task([['django-expert']]);
+  const old = ['devops-engineer', 'django-expert'];
+  assert.deepEqual(['django-expert', 'devops-engineer', 'general-purpose'].map((name) => score(django, `Assigned to: @${name}`, old, old).hit), [true, false, false]);
+  assert.deepEqual(score(django, 'Assigned to: @django-expert', old, ['devops-engineer']).uncallable, ['django-expert']);
+  assert.deepEqual(['django-expert', 'react-expert', 'general-purpose'].map((name) => score(django, `Assigned to: @${name}`, NAMES, NAMES).hit), [false, false, true]);
 });
 
 test('mcnemar', () => {
