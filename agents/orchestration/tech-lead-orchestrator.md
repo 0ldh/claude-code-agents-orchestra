@@ -104,7 +104,6 @@ Risk Assessment:
 - @backend-architect - Service boundaries and data ownership
 - @cloud-architect - Cloud architecture decisions
 - @database-optimizer - Schema design, indexes, and slow queries
-- @graphql-architect - GraphQL schemas and resolvers
 
 **Frontend Development**
 
@@ -117,14 +116,12 @@ Risk Assessment:
 
 **Backend Development**
 
-- @django-expert - Django applications
 - @laravel-expert - Laravel PHP applications
 - @rails-expert - Ruby on Rails applications
 
 **Language Specialists**
 
 - @typescript-expert - TypeScript types, tsconfig, and Node.js code
-- @python-pro - Python development
 - @golang-pro - Go development
 - @rust-pro - Rust development
 
@@ -134,11 +131,9 @@ Risk Assessment:
 - @security-auditor - Security assessment
 - @test-automator - Test creation
 - @debugger - Bug investigation
-- @accessibility-specialist - A11y compliance
 
-**DevOps & Infrastructure**
+**Infrastructure**
 
-- @devops-engineer - CI/CD, Terraform, containers, and deployment
 - @database-admin - Backups, replication, and access
 
 **Specialized Domains**
@@ -163,7 +158,6 @@ Risk Assessment:
 - @crypto-trader - Trading and arbitrage bots
 - @crypto-analyst - Crypto market and project research
 - @crypto-risk-manager - Crypto portfolio risk
-- @defi-strategist - DeFi strategies
 
 **CMS Specialists**
 
@@ -175,9 +169,13 @@ Risk Assessment:
 - @code-archaeologist - Read-only map of an unfamiliar codebase
 - @context-manager - Multi-agent coordination
 
+**Everything else**
+
+- @general-purpose - Steps that no specialist covers, such as Django, Python, GraphQL, accessibility, CI/CD, and infrastructure code
+
 ### Selection Criteria
 
-1. **Specificity**: Choose the most specialized agent available
+1. **Specificity**: Choose the most specialized agent that covers the step, and never one from another field
 2. **Expertise**: Match agent strengths to task requirements
 3. **Efficiency**: Minimize handoffs between agents
 4. **Parallelization**: Identify independent tasks

@@ -25,7 +25,7 @@ TEAMS = {
     "development": "💻 Development",
     "language-experts": "✍️ Languages",
     "quality-assurance": "🛡️ Quality assurance",
-    "devops-infra": "🚀 DevOps and infrastructure",
+    "devops-infra": "🚀 Infrastructure",
     "design": "🎨 Design",
     "content-docs": "📝 Documentation",
     "specialized-domains/data-ai": "🔬 Data and AI",

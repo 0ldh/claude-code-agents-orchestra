@@ -14,7 +14,7 @@ export interface Task {
   group: (typeof GROUPS)[number];
   lang: 'en' | 'ko';
   prompt: string;
-  /** One inner list per piece of work. Any agent in it is right for that piece. */
+  /** One inner list per piece of work. Any agent in it is right for that piece. general-purpose means that no specialist fits. */
   needs: string[][];
   /** Agents the request is easily mistaken for. */
   decoys?: string[];
@@ -61,15 +61,27 @@ export interface RunRecord {
   score: Score;
 }
 
-/** These plan or prepare work, so they only count when a request is about that. */
-const ORCHESTRATION = new Set(['tech-lead-orchestrator', 'code-archaeologist', 'context-manager']);
+/** Claude Code's own agent for work that no specialist covers. */
+const FALLBACK = 'general-purpose';
+
+/** These plan or prepare work, or take what no specialist covers, so they only count when a request asks for that. */
+const NOT_SPECIALISTS = new Set(['tech-lead-orchestrator', 'code-archaeologist', 'context-manager', FALLBACK]);
 
 /** Agents that come with Claude Code. */
-const BUILT_IN = new Set(['claude', 'claude-code-guide', 'explore', 'general-purpose', 'plan', 'statusline-setup']);
+const BUILT_IN = new Set(['claude', 'claude-code-guide', 'explore', FALLBACK, 'plan', 'statusline-setup']);
 
-/** Merged agents. Old checkouts still have both names, and either one is right. */
-const MERGED: Record<string, string> = { 'mlops-engineer': 'ml-engineer', 'arbitrage-bot': 'crypto-trader' };
-export const canonical = (name: string): string => MERGED[name] ?? name;
+/** Merged and removed agents. Old checkouts still have them, and there they are right as well. */
+const REPLACED_BY: Record<string, string> = {
+  'mlops-engineer': 'ml-engineer',
+  'arbitrage-bot': 'crypto-trader',
+  'accessibility-specialist': FALLBACK,
+  'defi-strategist': FALLBACK,
+  'devops-engineer': FALLBACK,
+  'django-expert': FALLBACK,
+  'graphql-architect': FALLBACK,
+  'python-pro': FALLBACK,
+};
+export const canonical = (name: string): string => REPLACED_BY[name] ?? name;
 
 export function loadCatalog(agentsDir: string): Agent[] {
   const files = readdirSync(agentsDir, { recursive: true, encoding: 'utf8' }).filter((p) => p.endsWith('.md'));
@@ -85,7 +97,7 @@ export function loadCatalog(agentsDir: string): Agent[] {
 }
 
 export function validateTasks(tasks: Task[], agentNames: string[]): string[] {
-  const known = new Set(agentNames.map(canonical));
+  const known = new Set([...agentNames.map(canonical), FALLBACK]);
   const problems: string[] = [];
   const seen = new Set<string>();
   for (const { id, group, prompt, needs, decoys } of tasks) {
@@ -121,7 +133,7 @@ function namesIn(text: string, agentNames: string[]): Plan {
   const owners = text.replace(/\([^()]*\)/g, (remark) => (remark.match(/@[\w-]+/g) ?? []).join(' '));
   for (const [, at, word] of owners.matchAll(/(?<![\w@./-])(@?)([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?![\w-])/gi)) {
     const name = word.toLowerCase();
-    if (agentNames.includes(name)) plan.agents.push(canonical(name));
+    if (agentNames.includes(name) || name === FALLBACK) plan.agents.push(canonical(name));
     else if (at && !BUILT_IN.has(name)) plan.unknown.push(name);
   }
   return plan;
@@ -153,8 +165,8 @@ export function score(task: Task, reply: string, agentNames: string[], available
   const plan = readPlan(reply, agentNames);
   const picked = [...new Set([...(plan?.agents ?? []), ...delegated.filter((n) => agentNames.includes(n)).map(canonical)])];
   const right = new Set(task.needs.flat().map(canonical));
-  const specialists = picked.filter((name) => right.has(name) || !ORCHESTRATION.has(name));
-  const callable = new Set(available.map(canonical));
+  const specialists = picked.filter((name) => right.has(name) || !NOT_SPECIALISTS.has(name));
+  const callable = new Set([...available.map(canonical), FALLBACK]);
   const covered = task.needs.filter((names) => names.some((n) => specialists.includes(canonical(n)))).length;
   return {
     covered,

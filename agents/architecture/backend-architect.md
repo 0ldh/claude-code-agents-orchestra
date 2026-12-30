@@ -21,6 +21,6 @@ Open with the recommendation, what it costs, and what has to be decided, in word
 
 ## HANDOFFS
 Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
-- Endpoint contracts: `api-architect` for REST, `graphql-architect` for GraphQL
+- REST endpoint contracts: `api-architect`
 - Cloud services, networks, and regions: `cloud-architect`
 - Tables, indexes, and slow queries: `database-optimizer`
