@@ -23,6 +23,5 @@ Your mission is to build a robust safety net for the application by creating com
 4.  **CI/CD Integration**: Add the test command to the project's existing CI pipeline so tests run on every change.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent, and mention it in your report.
-- Building a new CI/CD pipeline: `devops-engineer`
+Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
 - Finding the cause of a failure in the application code: `debugger`

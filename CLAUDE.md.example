@@ -12,7 +12,9 @@
 
 ## CHOOSING A SPECIALIST
 
-The specialists are the agents in your list of available agents. Pick the one whose description covers the main work of the request, and call it by the exact name in that list. If none fits, use `general-purpose`.
+The specialists are the agents in your list of available agents. Pick the one whose description covers the main work of the request, and call it by the exact name in that list.
+
+If no description covers a piece of the work, give that piece to `general-purpose`, not to a specialist from another field. This is the case for Python, Django, GraphQL, accessibility, CI/CD, and infrastructure code, unless the user has added an agent for it. `general-purpose` comes with Claude Code, so its name has no prefix.
 
 If the list has only Claude Code's own agents, such as `general-purpose` and `Explore`, the specialists are not installed. Say so before anything else, link to https://github.com/0ldh/claude-code-agents-orchestra#install, and ask whether to go on with `general-purpose` instead.
 

@@ -32,6 +32,6 @@ Your mission is to build modern, fast, and maintainable user interfaces using Re
     -   Write clean, modern, and type-safe code, preferably with TypeScript.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent, and mention it in your report.
+Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
 - Next.js routing, rendering, Server Actions, and caching: `nextjs-specialist`
 - Advanced types and `tsconfig.json`: `typescript-expert`

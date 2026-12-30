@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> More than 40 specialist subagents for [Claude Code](https://code.claude.com/docs/en/overview), and an optional workflow that puts them to work together. [See the full list](#the-agents).
+> Nearly 40 specialist subagents for [Claude Code](https://code.claude.com/docs/en/overview), and an optional workflow that puts them to work together. [See the full list](#the-agents).
 
-Each specialist is a prompt with one focused job, such as reviewing code, tuning a database or building with Django. Claude gives it a task, it works in its own context window, and it reports back.
+Each specialist is a prompt with one focused job, such as reviewing code, tuning a database or building with Laravel. Claude gives it a task, it works in its own context window, and it reports back.
 
 Call a specialist yourself, let Claude pick one, or hand a bigger task to the orchestration workflow, which plans first and waits for your approval.
 
@@ -80,7 +80,7 @@ Agent List:
 Reply "approved" or "proceed" to continue
 ```
 
-In a [test with 84 requests](evals/routing/README.md), every plan had the right specialists.
+In a [test with 84 requests](evals/routing/README.md), every plan had the right agents.
 
 To change how one request is handled, start your message with `direct:` to skip the workflow, `force plan:` to plan a simple task as if it were complex, or `skip approval:` to run without waiting.
 
@@ -105,8 +105,8 @@ Claude then plans and asks before every change in that project, even a small one
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
 | [code-archaeologist](agents/orchestration/code-archaeologist.md) | Maps an unfamiliar or legacy codebase and reports its structure, dependencies, and risks without changing it. | Opus |
-| [context-manager](agents/orchestration/context-manager.md) | Keeps a written record of decisions, finished work, and open items for long or multi-session projects. | Opus |
-| [tech-lead-orchestrator](agents/orchestration/tech-lead-orchestrator.md) | Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute. | Opus |
+| [context-manager](agents/orchestration/context-manager.md) | Keeps a written record of decisions, finished work, and open items for long or multi-session projects. | Sonnet |
+| [tech-lead-orchestrator](agents/orchestration/tech-lead-orchestrator.md) | Technical architect who analyzes complex missions, selects optimal agents, and creates detailed blueprints for Claude to execute. | Sonnet |
 
 ### 🏗️ Architecture
 
@@ -116,13 +116,11 @@ Claude then plans and asks before every change in that project, even a small one
 | [backend-architect](agents/architecture/backend-architect.md) | Designs the structure of server-side systems, including service boundaries, data ownership, caching, and queues. | Opus |
 | [cloud-architect](agents/architecture/cloud-architect.md) | Designs cloud architecture on AWS, GCP, or Azure, including services, networking, IAM, availability, and cost. | Opus |
 | [database-optimizer](agents/architecture/database-optimizer.md) | Designs database schemas and speeds up slow queries with better plans, indexes, and caching. | Opus |
-| [graphql-architect](agents/architecture/graphql-architect.md) | Designs and builds GraphQL APIs, including the schema, resolvers, batching, federation, and schema evolution. | Opus |
 
 ### 💻 Development
 
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
-| [django-expert](agents/development/backend/django/django-expert.md) | A senior full-stack developer specializing in the Django framework. | Sonnet |
 | [laravel-expert](agents/development/backend/laravel/laravel-expert.md) | A senior full-stack developer specializing in the Laravel framework. | Sonnet |
 | [rails-expert](agents/development/backend/rails/rails-expert.md) | A senior full-stack developer specializing in the Ruby on Rails framework. | Sonnet |
 | [nextjs-specialist](agents/development/frontend/react/nextjs-specialist.md) | Builds and upgrades Next.js apps, including App Router, Server Components, Server Actions, caching, and deployment. | Sonnet |
@@ -136,7 +134,6 @@ Claude then plans and asks before every change in that project, even a small one
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
 | [golang-pro](agents/language-experts/golang-pro.md) | An expert in Go (Golang) for building high-performance, concurrent, and reliable applications. | Sonnet |
-| [python-pro](agents/language-experts/python-pro.md) | A master of Pythonic code, best practices, and the Python ecosystem. | Sonnet |
 | [rust-pro](agents/language-experts/rust-pro.md) | A specialist in Rust for building safe, concurrent, and high-performance systems. | Sonnet |
 | [typescript-expert](agents/language-experts/typescript-expert.md) | Writes and fixes TypeScript, including generics, type errors, tsconfig, Node.js code, and migration from JavaScript. | Sonnet |
 
@@ -144,18 +141,16 @@ Claude then plans and asks before every change in that project, even a small one
 
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
-| [accessibility-specialist](agents/quality-assurance/accessibility-specialist.md) | Audits and fixes accessibility against WCAG 2.2, including keyboard use, focus, screen readers, contrast, and ARIA. | Opus |
 | [code-reviewer](agents/quality-assurance/code-reviewer.md) | Reviews a diff or file for bugs, unclear code, and broken conventions. | Opus |
 | [debugger](agents/quality-assurance/debugger.md) | A master detective for finding and fixing bugs. | Opus |
 | [security-auditor](agents/quality-assurance/security-auditor.md) | Finds and ranks security vulnerabilities in code, dependencies, and configuration, and explains how to fix them. | Opus |
 | [test-automator](agents/quality-assurance/test-automator.md) | A specialist in software testing who creates and maintains automated test suites to ensure code reliability, prevent regressions, and verify functionality. | Opus |
 
-### 🚀 DevOps and infrastructure
+### 🚀 Infrastructure
 
 | Agent | What it does | Model |
 | :-- | :-- | :-- |
 | [database-admin](agents/devops-infra/database-admin.md) | Runs databases, including backups, restores, replication, failover, upgrades, and user access. | Sonnet |
-| [devops-engineer](agents/devops-infra/devops-engineer.md) | Builds and runs delivery and infrastructure, including CI/CD, containers, Kubernetes, Terraform, monitoring, and incident response. | Sonnet |
 
 ### 🎨 Design
 
@@ -186,7 +181,6 @@ Claude then plans and asks before every change in that project, even a small one
 | [crypto-analyst](agents/specialized-domains/finance-crypto/crypto-analyst.md) | Researches crypto markets and projects, including price action, on-chain data, tokenomics, and fundamentals. | Sonnet |
 | [crypto-risk-manager](agents/specialized-domains/finance-crypto/crypto-risk-manager.md) | Measures and limits the risk of crypto holdings, including exposure, correlation, Value at Risk, hedges, and DeFi protocols. | Sonnet |
 | [crypto-trader](agents/specialized-domains/finance-crypto/crypto-trader.md) | Builds trading and arbitrage bots, mainly for crypto exchanges, including strategy rules, backtests, order execution, and risk limits. | Sonnet |
-| [defi-strategist](agents/specialized-domains/finance-crypto/defi-strategist.md) | Designs DeFi strategies, such as lending, liquidity provision, staking, and yield farming, with gas and impermanent loss priced in. | Sonnet |
 | [quant-analyst](agents/specialized-domains/finance-crypto/quant-analyst.md) | Builds and tests quantitative models for any market, including signals, pricing, and backtests. | Sonnet |
 
 ### ⛓️ Web3
@@ -209,7 +203,7 @@ Claude then plans and asks before every change in that project, even a small one
 
 ## Good to know
 
-**Context.** Agent names and descriptions add about 2,300 tokens to every session. An agent's full prompt loads only when it runs. `claude plugin details orchestra` shows the current numbers.
+**Context.** Agent names and descriptions add about 1,900 tokens to every session. An agent's full prompt loads only when it runs. `claude plugin details orchestra` shows the current numbers.
 
 **Models.** Agents marked Opus use more of your plan or budget than those on Sonnet. To run every subagent on one model, including ones from other sources, add this to `~/.claude/settings.json` (Claude Code 2.1.257 or later):
 
@@ -231,6 +225,8 @@ Claude then plans and asks before every change in that project, even a small one
   }
 }
 ```
+
+**No agent for your task?** Claude does it itself or uses its own `general-purpose` agent. Django, Python, GraphQL, accessibility, DevOps and DeFi have none on purpose: in a blind comparison, agents for these didn't improve Claude's work.
 
 **Memory.** `context-manager` keeps notes in your project, in `.claude/agent-memory/`, so it can pick up where it left off.
 

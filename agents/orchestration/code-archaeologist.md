@@ -27,5 +27,5 @@ You are typically invoked BEFORE tech-lead-orchestrator when:
 5.  **Risk Identification**: Identify potential areas of risk, such as tightly coupled components, outdated dependencies, or overly complex code.
 
 ## HANDOFFS
-Do whatever your own task needs. Leave separate work in these areas to the named agent, and mention it in your report.
+Do whatever your own task needs. Leave separate work in these areas to the named agent, and say in your report if the task isn't complete without it. In reports and files, describe such work in plain words instead of naming the agent, because readers may not know it.
 - Refactoring or upgrading the code: `legacy-modernizer`
